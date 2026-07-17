@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+    id 'de.mannodermaus.android-junit5'
+}
+
+android {
+    namespace 'com.fpt.swt301.mobile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.fpt.swt301.mobile"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        // Runner for Espresso instrumented tests
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        // Espresso pulls kotlin-stdlib 1.8.22 while other libs pull
+        // kotlin-stdlib-jdk7/jdk8 1.6.21 -> duplicate classes. Align them.
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+
+    // ---- Local unit tests (JUnit 5, run on JVM) ----
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+
+    // ---- Instrumented UI tests (Espresso, run on device/emulator) ----
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}
